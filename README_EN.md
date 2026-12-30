@@ -4,6 +4,7 @@
 
 **Audit-first, zero-risk Windows disk analyzer, SHA-256 deduplicator, system diagnostics engine, and lossless cross-drive migrator.**
 
+[![Author: G.E.M.Tao](https://img.shields.io/badge/Author-G.E.M.Tao-orange.svg)](https://github.com/GEM08160119)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib%20Only)-brightgreen.svg)](pyproject.toml)
@@ -84,6 +85,12 @@ zdc migrate "C:\Users\Demo\Desktop\LargeRepo" "D:\LargeRepo" --execute --remove-
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## Author
+
+- **G.E.M.Tao** ([@GEM08160119](https://github.com/GEM08160119))
 
 ---
 
