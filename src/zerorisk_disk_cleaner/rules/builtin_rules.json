@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "description": "Built-in safety rules for ZeroRisk Disk Cleaner: protected paths, credential directories, safe cache targets, and corrupt file signatures.",
+  "protected_root_names": [
+    "Windows",
+    "Program Files",
+    "Program Files (x86)",
+    "ProgramData",
+    "System Volume Information",
+    "$Recycle.Bin",
+    "Recovery",
+    "Boot",
+    "PerfLogs"
+  ],
+  "protected_segment_names": [
+    "Local Storage",
+    "IndexedDB",
+    "Session Storage",
+    "WebStorage",
+    "Cookies",
+    "Network",
+    "Partitions",
+    "Login Data",
+    "Credentials",
+    "Vault",
+    "KeyStore",
+    ".ssh",
+    ".gnupg",
+    ".aws",
+    ".azure",
+    ".kube",
+    "Autodesk\\WI",
+    "Windows\\Installer"
+  ],
+  "protected_file_names": [
+    "ntuser.dat",
+    "usrclass.dat",
+    "pagefile.sys",
+    "hiberfil.sys",
+    "swapfile.sys",
+    "bootmgr",
+    "Cookies",
+    "Login Data",
+    "Web Data",
+    ".env",
+    "id_rsa",
+    "id_ed25519"
+  ],
+  "corrupt_file_signatures": [
+    {
+      "id": "corrupt_7z_temp",
+      "name": "Aborted 7-Zip temporary archive",
+      "extensions": [".tmp"],
+      "header_hex": "377ABCAF271C0004000000000000000000000000000000000000000000000000",
+      "description": "7z header with zeroed 24-byte StartHeader CRC/NextHeaderOffset, indicating an interrupted compression job."
+    }
+  ],
+  "safe_cache_targets": [
+    {
+      "id": "user_temp",
+      "name": "User Temp Directory (older than 72h)",
+      "env_root": "LOCALAPPDATA",
+      "rel_path": "Temp",
+      "min_age_hours": 72,
+      "process_guards": [],
+      "mode": "children",
+      "risk": "low"
+    },
+    {
+      "id": "pip_cache",
+      "name": "Python pip HTTP & wheel cache",
+      "env_root": "LOCALAPPDATA",
+      "rel_path": "pip\\cache",
+      "min_age_hours": 0,
+      "process_guards": ["pip.exe", "python.exe"],
+      "mode": "children",
+      "risk": "low"
+    },
+    {
+      "id": "vscode_cached_vsix",
+      "name": "VS Code Cached Extension VSIXs",
+      "env_root": "APPDATA",
+      "rel_path": "Code\\CachedExtensionVSIXs",
+      "min_age_hours": 24,
+      "process_guards": ["Code.exe"],
+      "mode": "children",
+      "risk": "low"
+    },
+    {
+      "id": "npm_cache",
+      "name": "Node.js npm cache",
+      "env_root": "LOCALAPPDATA",
+      "rel_path": "npm-cache",
+      "min_age_hours": 24,
+      "process_guards": ["node.exe"],
+      "mode": "children",
+      "risk": "low"
+    },
+    {
+      "id": "uv_cache",
+      "name": "Python uv package cache",
+      "env_root": "LOCALAPPDATA",
+      "rel_path": "uv\\cache",
+      "min_age_hours": 24,
+      "process_guards": ["uv.exe"],
+      "mode": "children",
+      "risk": "low"
+    },
+    {
+      "id": "onedrive_odl_logs",
+      "name": "OneDrive ODL diagnostic logs (whitelist extensions only)",
+      "env_root": "LOCALAPPDATA",
+      "rel_path": "Microsoft\\OneDrive\\logs",
+      "min_age_hours": 1,
+      "process_guards": ["OneDrive.exe", "OneDrive.Sync.Service.exe"],
+      "allowed_extensions": [".odl", ".odlgz", ".aodl"],
+      "mode": "matching_files",
+      "risk": "low"
+    }
+  ]
+}

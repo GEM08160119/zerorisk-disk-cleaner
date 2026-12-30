@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zerorisk-disk-cleaner"
+version = "0.1.0"
+description = "Zero-risk, audit-first Windows disk analyzer, SHA-256 deduplicator, diagnostics engine, and lossless migrator."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "G.E.M.Tao" }
+]
+keywords = [
+    "windows",
+    "disk-cleaner",
+    "deduplication",
+    "security",
+    "cwe-59",
+    "sha256",
+    "storage-analyzer",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Filesystems",
+    "Topic :: Security",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/GEM08160119/zerorisk-disk-cleaner"
+Repository = "https://github.com/GEM08160119/zerorisk-disk-cleaner"
+Issues = "https://github.com/GEM08160119/zerorisk-disk-cleaner/issues"
+
+[project.scripts]
+zdc = "zerorisk_disk_cleaner.cli:main"
+zerorisk-disk-cleaner = "zerorisk_disk_cleaner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+zerorisk_disk_cleaner = ["rules/*.json"]
