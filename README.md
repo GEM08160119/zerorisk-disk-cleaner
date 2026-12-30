@@ -4,6 +4,7 @@
 
 **绝对安全优先的 Windows 智能硬盘体检、SHA-256 精准去重、系统根因诊断与无损迁移工具箱**
 
+[![Author: G.E.M.Tao](https://img.shields.io/badge/Author-G.E.M.Tao-orange.svg)](https://github.com/GEM08160119)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib%20Only)-brightgreen.svg)](pyproject.toml)
@@ -168,6 +169,12 @@ zerorisk-disk-cleaner/
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## 作者
+
+- **Author**：**G.E.M.Tao**（[@GEM08160119](https://github.com/GEM08160119)）
 
 ---
 
